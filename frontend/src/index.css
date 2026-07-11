@@ -30,3 +30,12 @@ html{
   padding: 20px;
   width: calc(33.333% - 20px);
 }
+
+.note-create-form {
+  
+  border-radius: 8px;
+  flex-direction: column;
+  gap: 100px;
+  padding: 20px;
+  height: max-content;
+}
