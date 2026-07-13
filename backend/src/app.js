@@ -1,10 +1,14 @@
 const express = require("express");
 const noteModel = require("./model/note.model");
 const cors = require("cors");
+const path = require("path");
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join("./public")));
+
+
 
 app.post("/api/notes", async(req, res) => {
   // Handle POST request for creating a new note
@@ -44,4 +48,13 @@ app.patch("/api/notes/:id", async(req, res) => {
   });
 });
 
-module.exports = app;
+
+console.log(__dirname);
+
+
+
+app.use('*', (req, res) => {
+    res.sendFile(path.join(__dirname, "..", "/public/index.html"));
+});
+
+module.exports = app; 
